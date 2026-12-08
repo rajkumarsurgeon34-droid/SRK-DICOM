@@ -1,0 +1,90 @@
+name: Build SRK DICOM (Android APK + Windows)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Create Android project
+        run: npx cap add android
+      - name: App icon and splash
+        continue-on-error: true
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#05080d' --iconBackgroundColorDark '#05080d' --splashBackgroundColor '#05080d' --splashBackgroundColorDark '#05080d'
+      - name: Sync
+        run: npx cap sync android
+      - name: Use the fixed SRK signing key (so new builds install over old ones)
+        run: |
+          mkdir -p ~/.android
+          cp android-signing/srk-debug.keystore ~/.android/debug.keystore
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Collect APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk SRK-DICOM.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SRK-DICOM-APK
+          path: SRK-DICOM.apk
+          if-no-files-found: error
+
+  windows:
+    name: Windows app
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Build installer + portable exe
+        run: npx electron-builder --win nsis portable --x64 --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SRK-DICOM-Windows
+          path: release/*.exe
+          if-no-files-found: error
+
+  release:
+    name: Publish "latest" release
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - run: ls -la out
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: SRK DICOM (latest build)
+          make_latest: true
+          body: |
+            **SRK DICOM** — DICOM medical image viewer by Dr. M. Rajkumar.
+            - **Android (OnePlus / any phone):** download `SRK-DICOM.apk`
+            - **Windows 11:** `SRK-DICOM-…-setup` installer, or `SRK-DICOM-Portable.exe` (no install)
+            Inspired by Weasis by Nicolas Roduit. Not for primary diagnosis.
+          files: out/*

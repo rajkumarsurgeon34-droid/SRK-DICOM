@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d141e">
+<title>SRK DICOM</title>
+<meta name="claude:search" content="A DICOM medical image viewer that opens CT, MR, X-ray and ultrasound files on the device. Drag to adjust window and level, scroll through slices, measure length, angle and HU, and view axial, coronal and sagittal reformats. Dark radiology workstation look, similar to Weasis or a PACS viewer.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <button class="tbtn" id="menuBtn" title="Series"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div id="brand"><div class="logo">SRK</div><div>SRK DICOM <small>Viewer</small></div></div>
+    <div class="grow"></div>
+    <button class="tbtn primary" id="openBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>Open</span></button>
+    <button class="tbtn hide-m" id="folderBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h6l2 2h10v10H3zM12 12v5M9.5 14.5h5"/></svg>Folder</button>
+    <button class="tbtn" id="demoBtn">Demo</button>
+    <button class="tbtn" id="moreBtn" title="More"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+  </div>
+  <aside id="side"><h3>Studies &amp; series</h3><div id="seriesList"></div>
+    <div id="empty">Open DICOM files, a folder or a <b>.zip</b> (from a CD / PACS export). You can also drag files here.<br><br>No files yet? Tap <b>Demo</b> to load a sample CT.</div>
+  </aside>
+  <main id="viewer" class="l1x1"></main>
+  <nav id="bar"></nav>
+</div>
+<input type="file" id="fileIn" multiple hidden>
+<input type="file" id="dirIn" webkitdirectory directory multiple hidden>
+<div class="modal" id="tagModal"><div class="card"><header><span>DICOM tags</span><input type="search" id="tagSearch" placeholder="Search tag, name or value"><span class="grow"></span><button class="x" data-close>×</button></header><div class="body" id="tagBody"></div></div></div>
+<div class="modal" id="aboutModal"><div class="card" style="max-width:560px"><header><span>About SRK DICOM</span><span class="grow"></span><button class="x" data-close>×</button></header><div class="body about">
+<p><b>SRK DICOM</b> — a DICOM medical image viewer by <b>Dr. M. Rajkumar</b>, MBBS, DNB General Surgery.</p>
+<p>Opens CT, MR, X-ray, ultrasound and other DICOM images (single files, folders, CD exports and .zip), including JPEG, JPEG Lossless, JPEG-LS, JPEG 2000 and RLE compressed images. Everything stays on your device — nothing is uploaded.</p>
+<p>Features: window/level and presets, zoom, pan, rotate, flip, invert, stack scrolling and cine, length / angle / ROI (HU) / point measurements, MPR (axial, coronal, sagittal) with cross-reference lines, DICOM tag browser, PNG export, and hiding patient details for teaching.</p>
+<p>Inspired by <b>Weasis</b> by Nicolas Roduit (EPL 2.0 / Apache 2.0). Uses dicomParser (MIT), jpeg-lossless-decoder-js (MIT), jpeg-js (BSD), fflate (MIT), OpenJPEG and CharLS codecs (BSD).</p>
+<p style="color:var(--warn)"><b style="color:var(--warn)">Not for primary diagnosis.</b> For education, review and second-look use. Always confirm with the original images on an approved workstation.</p>
+<p style="color:var(--muted)">Shortcuts: ↑/↓ or wheel scroll · Ctrl+wheel zoom · R reset · I invert · Space cine · Del clear measurements · W/P/Z/S/L/A/E/V pick tool</p>
+</div></div></div>
+<div id="toast"></div>
+<div id="drop">Drop DICOM files, folders or .zip</div>
+<script>/*VENDOR_CORE*/</script>
+<script>/*VENDOR_OJP*/</script>
+<script>/*VENDOR_CHARLS*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

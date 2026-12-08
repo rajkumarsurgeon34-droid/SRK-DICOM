@@ -1,0 +1,36 @@
+{
+  "name": "srk-dicom",
+  "productName": "SRK DICOM",
+  "version": "1.0.0",
+  "description": "SRK DICOM - medical image viewer by Dr. M. Rajkumar (inspired by Weasis)",
+  "author": "Dr. M. Rajkumar <contact@shazverse.com>",
+  "license": "Apache-2.0",
+  "main": "electron/main.js",
+  "scripts": {
+    "build:web": "python3 build.py",
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable --publish never"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.srk.dicom",
+    "productName": "SRK DICOM",
+    "directories": { "output": "release" },
+    "files": ["electron/**", "www/**", "package.json"],
+    "win": { "icon": "resources/icon.png", "artifactName": "SRK-DICOM-${version}-${arch}-${target}.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "shortcutName": "SRK DICOM" },
+    "portable": { "artifactName": "SRK-DICOM-Portable.exe" }
+  }
+}

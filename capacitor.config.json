@@ -1,0 +1,7 @@
+{
+  "appId": "com.srk.dicom",
+  "appName": "SRK DICOM",
+  "webDir": "www",
+  "android": { "backgroundColor": "#05080d" },
+  "plugins": { "SplashScreen": { "launchShowDuration": 0 } }
+}
