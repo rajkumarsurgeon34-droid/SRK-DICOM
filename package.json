@@ -27,10 +27,25 @@
   "build": {
     "appId": "com.srk.dicom",
     "productName": "SRK DICOM",
-    "directories": { "output": "release" },
-    "files": ["electron/**", "www/**", "package.json"],
-    "win": { "icon": "resources/icon.png", "artifactName": "SRK-DICOM-${version}-${arch}-${target}.${ext}" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "shortcutName": "SRK DICOM" },
-    "portable": { "artifactName": "SRK-DICOM-Portable.exe" }
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**",
+      "www/**",
+      "package.json"
+    ],
+    "win": {
+      "icon": "resources/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "SRK DICOM",
+      "artifactName": "SRK-DICOM-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "SRK-DICOM-Portable.exe"
+    }
   }
 }
